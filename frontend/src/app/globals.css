@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* warm walnut apothecary - brass and glass, never neon */
+  --bg-rgb: 18 14 8; /* #120e08 dark walnut */
+  --panel-rgb: 28 22 13; /* aged shelf wood */
+  --panel-2-rgb: 38 30 18; /* lit shelf */
+  --glass: rgba(216, 162, 62, 0.10); /* brass-tinted glass */
+
+  --ink-rgb: 240 230 212; /* warm parchment text */
+  --muted-rgb: 184 166 134; /* secondary */
+  --faint-rgb: 128 112 86; /* tertiary engraving */
+
+  --brass-rgb: 216 162 62; /* #d8a23e accent */
+  --reagent-rgb: 122 208 196; /* #7ad0c4 distilled teal - active transmutation */
+  --ember-rgb: 198 106 64; /* warm ember, reserved for meaning loss */
+
+  --font-display: 'Gloock', Georgia, serif;
+  --font-body: 'Karla', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: rgb(var(--bg-rgb));
+  color: rgb(var(--ink-rgb));
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1;
+  overflow-x: hidden;
+  /* generative background: a faint warm distillation haze */
+  background-image:
+    radial-gradient(900px 520px at 18% -8%, rgba(216, 162, 62, 0.10), transparent 60%),
+    radial-gradient(760px 520px at 88% 4%, rgba(122, 208, 196, 0.07), transparent 62%),
+    radial-gradient(1200px 700px at 50% 120%, rgba(198, 106, 64, 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display);
+  letter-spacing: 0.005em;
+  font-weight: 400;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--brass-rgb));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(216, 162, 62, 0.30);
+  color: rgb(var(--ink-rgb));
+}
+
+/* chromatic glass surface - glassmorphism 2.0 */
+.glasspane {
+  background: linear-gradient(
+    160deg,
+    rgba(48, 38, 22, 0.62),
+    rgba(24, 18, 11, 0.52)
+  );
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(216, 162, 62, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 230, 212, 0.06),
+    0 18px 40px -24px rgba(0, 0, 0, 0.85);
+}
+
+.hairline {
+  border-color: rgba(216, 162, 62, 0.16);
+}
+
+.brassline {
+  border-color: rgba(216, 162, 62, 0.4);
+}
+
+/* engraved shelf-label band */
+.engrave {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.glow-brass {
+  box-shadow: 0 0 0 1px rgba(216, 162, 62, 0.4), 0 0 26px -8px rgba(216, 162, 62, 0.55);
+}
+.glow-reagent {
+  box-shadow: 0 0 0 1px rgba(122, 208, 196, 0.45), 0 0 30px -6px rgba(122, 208, 196, 0.55);
+}
+.text-glow-brass {
+  text-shadow: 0 0 16px rgba(216, 162, 62, 0.5);
+}
+.text-glow-reagent {
+  text-shadow: 0 0 16px rgba(122, 208, 196, 0.55);
+}
+
+/* reagent rising up the distillation column */
+@keyframes rise {
+  0% {
+    transform: translateY(60%) scaleY(0.6);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-60%) scaleY(1.1);
+    opacity: 0.25;
+  }
+}
+.rising::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    transparent,
+    rgba(122, 208, 196, 0.35),
+    transparent
+  );
+  animation: rise 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* condensing droplet shimmer */
+@keyframes condense {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(2px);
+  }
+}
+
+/* skeleton shimmer */
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+.skeleton {
+  background: rgba(216, 162, 62, 0.10);
+  border-radius: 6px;
+  animation: pulse-soft 1.5s ease-in-out infinite;
+}
+
+/* thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg-rgb));
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 162, 62, 0.20);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 162, 62, 0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .rising::after {
+    display: none;
+  }
+}
